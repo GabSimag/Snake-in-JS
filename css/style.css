@@ -1,0 +1,130 @@
+/* =======================================
+   VISUAL RETRÔ PIXEL ART — VERSÃO MELHORADA
+======================================= */
+
+/* ============================
+   GERAL
+============================ */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Press Start 2P", monospace;
+    color: #fff;
+
+    image-rendering: pixelated;
+}
+
+/* ============================
+   SCORE
+============================ */
+.score-box {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+/* ============================
+   TABULEIRO
+============================ */
+#game {
+    width: 400px;
+    height: 400px;
+
+    display: grid;
+    grid-template-columns: repeat(20, 20px);
+    grid-template-rows: repeat(20, 20px);
+
+    background: #000;
+
+    border: 4px solid #444;   /* borda bem mais suave */
+    outline: 4px solid #000;  /* dá profundidade retro */
+}
+
+/* ============================
+   CÉLULAS
+============================ */
+.cell {
+    width: 20px;
+    height: 20px;
+    background: #1a1a1a;   /* cinza suave retro */
+    image-rendering: pixelated;
+}
+
+/* ============================
+   SNAKE (Novo Estilo)
+============================ */
+.snake {
+    background: #32cd32;            /* verde clássico retro */
+    border: 1px solid #1b6e1b;      /* pixel outline */
+}
+
+/* cabeça da cobra */
+.snake:first-child {
+    background: #7aff7a;
+    border: 1px solid #2e8e2e;
+}
+
+/* ============================
+   COMIDA (alinhada e do mesmo estilo)
+============================ */
+.food {
+    background: #ff3c3c;            /* vermelho 8bit */
+    border: 1px solid #7a1a1a;
+    width: 20px;
+    height: 20px;
+    box-sizing: border-box;         /* mantém borda dentro da célula */
+}
+
+/* ============================
+   GAME OVER
+============================ */
+#gameover {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 25px;
+
+    color: #fff;
+    font-size: 22px;
+}
+
+#gameover.show {
+    display: flex;
+}
+
+#reason {
+    font-size: 14px;
+    color: #ff3b3b;
+}
+
+/* ============================
+   BOTÃO RETRÔ
+============================ */
+#restartBtn {
+    padding: 10px 18px;
+    background: #32cd32;
+    border: 3px solid #fff;
+    font-size: 12px;
+    cursor: pointer;
+    color: #000;
+
+    font-family: "Press Start 2P", monospace;
+}
+
+#restartBtn:hover {
+    background: #29b129;
+    transform: scale(1.05);
+}
